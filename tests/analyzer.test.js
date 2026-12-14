@@ -1,0 +1,10 @@
+const assert=require('assert'); const {analyzeMessage}=require('../src/analyzer');
+let r=analyzeMessage('Congratulations you won a prize. Pay Rs 2000 processing fee urgently on WhatsApp and send OTP.','student');
+assert.strictEqual(r.level,'likely-scam'); assert.ok(r.score>=60); assert.ok(r.flags.length>=4);
+r=analyzeMessage('Your class timetable for Monday is attached. Please check the school notice board.');
+assert.strictEqual(r.level,'low-risk');
+r=analyzeMessage('FBR notice: verify now at fbr-verify.xyz and share your CNIC.');
+assert.ok(r.flags.some(f=>f.id==='lookalike'||f.id==='odd-domain'));
+r=analyzeMessage('Remote internship available. Registration fee Rs 1500. Contact on WhatsApp immediately.','student');
+assert.strictEqual(r.level,'likely-scam');
+console.log('All analyzer tests passed');

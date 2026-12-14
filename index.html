@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScamCheck Pakistan</title><meta name="description" content="Check suspicious WhatsApp messages, SMS, job posts and internship offers in Urdu and English.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap nav"><strong>ScamCheck <span>Pakistan</span></strong><a href="https://github.com/solohackerzorg/scamcheck-pakistan">GitHub</a></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">FOR STUDENTS, FREELANCERS AND FAMILIES</p><h1>Paste the message.<br>Check it before you trust it.</h1>
+<p>Fake jobs, paid internships, courier messages, bank alerts and investment offers all follow patterns. ScamCheck Pakistan looks for those patterns and explains them in plain English and Roman Urdu.</p></section>
+<section class="panel">
+<label for="audience">Who received this message?</label>
+<select id="audience"><option value="general">General user</option><option value="student">Student</option><option value="freelancer">Freelancer</option></select>
+<label for="message">Message, job post or offer</label>
+<textarea id="message" rows="8" placeholder="Paste the full message here..."></textarea>
+<div class="row"><button id="check" class="primary">Check message</button>
+<label class="upload">Upload screenshot<input id="shot" type="file" accept="image/*" hidden></label>
+<button id="clear">Clear</button></div>
+<p id="ocrStatus" class="status"></p>
+<div class="examples"><span>Try an example:</span>
+<button data-example="internship">Paid internship</button><button data-example="bank">Fake bank alert</button><button data-example="courier">Courier scam</button><button data-example="safe">Normal message</button></div>
+</section>
+<section id="result" class="result" hidden></section>
+<section class="info"><h2>What it checks</h2><div class="grid">
+<article><h3>Money demands</h3><p>Registration fees, processing fees, deposits and payment before a job or prize.</p></article>
+<article><h3>Private details</h3><p>Requests for OTP, CNIC, bank account, card number or verification codes.</p></article>
+<article><h3>Suspicious links</h3><p>Shortened links, unusual domains and websites pretending to be official.</p></article>
+<article><h3>Pressure tactics</h3><p>Urgency, threats, secrecy and promises that sound too good to be true.</p></article>
+</div><p class="note">This tool gives guidance, not a final legal or banking decision. Always confirm through the official website or helpline of the organisation named in the message.</p></section>
+</main><footer><div class="wrap">Built by Muhammad Naseer · Founder and Chairperson, ASTRIV · Islamabad, Pakistan</div></footer>
+<script src="src/analyzer.js"></script><script src="app.js"></script></body></html>

@@ -22,6 +22,9 @@ A score alone is not enough. People need to know what looks wrong and what to do
 - Crypto, instant loan and guaranteed visa offers
 - Phone numbers, emails, links and money amounts found in the message
 - Copyable and downloadable reports, WhatsApp warning sharing and local check history
+- Selection without interview, unrealistic salary claims and recruiters using free email addresses
+- Payments to personal accounts, advance cheques and original document demands
+- Scholarship and admission guarantees, utility disconnection threats, SIM and biometric verification requests
 - A practical verification checklist for companies, jobs and official notices
 
 ## Run it

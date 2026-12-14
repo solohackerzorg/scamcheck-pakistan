@@ -14,7 +14,17 @@ const RULES=[
  {id:'crypto',weight:20,en:'Mentions crypto, trading or wallet recovery',ur:'Crypto, trading ya wallet recovery ka zikr hai',patterns:[/crypto/i,/bitcoin/i,/usdt/i,/trading signals?/i,/wallet recovery/i,/seed phrase/i]},
  {id:'loan-visa',weight:18,en:'Loan, visa or immigration offer',ur:'Loan, visa ya immigration ki offer hai',patterns:[/instant loan/i,/loan approved/i,/visa guaranteed/i,/work permit/i,/immigration offer/i]},
  {id:'qr',weight:18,en:'Asks to scan a QR code to receive money',ur:'Paisay receive karne ke liye QR code scan karne ko kaha gaya hai',patterns:[/scan.*qr/i,/qr code.*(receive|payment|refund)/i]},
- {id:'gift-card',weight:20,en:'Asks for gift cards or vouchers as payment',ur:'Payment ke liye gift card ya voucher manga gaya hai',patterns:[/gift card/i,/steam card/i,/voucher code/i]},
+ {id:'gift-card',weight:20,en:'Asks for gift cards or vouchers as payment',ur:'Payment ke liye gift card ya voucher manga gaya hai',patterns:[/gift card/i,/steam card/i,/voucher code/i]},,
+ {id:'personal-account',weight:22,en:'Payment is asked into a personal account or wallet',ur:'Payment personal account ya wallet mein mangi gayi hai',patterns:[/send (money|payment|fee) to (my|this) (account|easypaisa|jazzcash)/i,/personal account/i,/is number par (paisay|payment) bhejo/i]},
+ {id:'no-interview',weight:18,en:'Selected without interview, test or proper process',ur:'Interview, test ya proper process ke baghair selection ka dawa hai',patterns:[/selected without interview/i,/no interview/i,/direct joining/i,/without test/i,/foran joining/i]},
+ {id:'free-email',weight:14,en:'Company or recruiter uses a free email address',ur:'Company ya recruiter free email address istemal kar raha hai',patterns:[/@(gmail|yahoo|hotmail|outlook)\.com/i]},
+ {id:'salary-bait',weight:16,en:'Salary or earning claim looks unrealistic',ur:'Salary ya kamai ka dawa ghair haqeeqi lagta hai',patterns:[/earn (rs\.?|pkr)? ?[\d,]+ (daily|per day)/i,/salary (rs\.?|pkr)? ?[2-9]\d{2},000/i,/ghar baithe.*lakh/i]},
+ {id:'advance-cheque',weight:20,en:'Asks for advance cheque, signed papers or original documents',ur:'Advance cheque, signed papers ya asal documents mange gaye hain',patterns:[/advance cheque/i,/blank cheque/i,/original documents/i,/signed stamp paper/i]},
+ {id:'scholarship-admission',weight:18,en:'Scholarship or admission guaranteed for a fee',ur:'Fee ke badlay scholarship ya admission ki guarantee di gayi hai',patterns:[/scholarship guaranteed/i,/admission guaranteed/i,/seat confirm.*fee/i,/merit list.*payment/i]},
+ {id:'utility',weight:18,en:'Electricity, gas or water bill disconnection threat',ur:'Bijli, gas ya pani ke bill par connection katne ki dhamki hai',patterns:[/electricity.*disconnect/i,/bijli.*kat/i,/gas connection.*band/i,/meter.*fine/i]},
+ {id:'support',weight:16,en:'Fake customer support or helpline claim',ur:'Fake customer support ya helpline ka dawa hai',patterns:[/customer support/i,/helpline officer/i,/bank officer/i,/verification officer/i]},
+ {id:'charity-property',weight:16,en:'Charity, property token or booking pressure',ur:'Charity, property token ya booking ka pressure hai',patterns:[/donate urgently/i,/token money/i,/booking amount/i,/plot.*last chance/i,/zakat.*send/i]},
+ {id:'sim-account',weight:22,en:'SIM, account upgrade or biometric verification request',ur:'SIM, account upgrade ya biometric verification ki request hai',patterns:[/sim upgrade/i,/biometric verification/i,/account upgrade/i,/thumb impression/i,/fingerprint verify/i]},
 ];
 const SHORTENERS=['bit.ly','tinyurl.com','t.co','cutt.ly','rb.gy','is.gd','shorturl.at'];
 const TRUSTED=['gov.pk','fbr.gov.pk','sbp.org.pk','nadra.gov.pk','easypaisa.com.pk','jazzcash.com.pk'];

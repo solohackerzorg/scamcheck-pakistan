@@ -13,4 +13,8 @@ r=analyzeMessage('Guaranteed crypto profit. Send USDT and share your seed phrase
 assert.ok(r.flags.some(f=>f.id==='crypto'));
 r=analyzeMessage('Contact 03001234567 or hr@example.com. Pay Rs 2,500 fee.');
 assert.ok(r.phones.length===1&&r.emails.length===1&&r.amounts.length===1);
+r=analyzeMessage('Selected without interview. Send payment to my Easypaisa account. Contact hr@gmail.com. Earn Rs 5000 daily from home.');
+assert.strictEqual(r.level,'likely-scam'); assert.ok(r.flags.some(f=>f.id==='no-interview'));
+r=analyzeMessage('Your electricity connection will disconnect tonight. Bank officer needs biometric verification and advance cheque.');
+assert.ok(r.flags.some(f=>f.id==='utility'));
 console.log('All analyzer tests passed');

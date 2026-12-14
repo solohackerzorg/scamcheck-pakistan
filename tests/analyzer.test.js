@@ -17,4 +17,6 @@ r=analyzeMessage('Selected without interview. Send payment to my Easypaisa accou
 assert.strictEqual(r.level,'likely-scam'); assert.ok(r.flags.some(f=>f.id==='no-interview'));
 r=analyzeMessage('Your electricity connection will disconnect tonight. Bank officer needs biometric verification and advance cheque.');
 assert.ok(r.flags.some(f=>f.id==='utility'));
+r=analyzeMessage('Your interview is scheduled at our office. Details are on the official website and student portal.');
+assert.strictEqual(r.level,'low-risk'); assert.ok(r.positives.length>=4);
 console.log('All analyzer tests passed');

@@ -17,6 +17,7 @@ function check(){
  result.innerHTML=`<div class="score">${r.score}/100</div><div class="meter" style="color:${r.level==='likely-scam'?'#a52a21':r.level==='suspicious'?'#9a6200':'#176b4d'}"><div style="width:${r.score}%"></div></div>
  <h2>${r.verdict.en}</h2><p class="urdu">${r.verdict.ur}</p>
  <h3>Red flags found</h3>${r.flags.length?`<ul>${r.flags.map(f=>`<li><strong>${f.en}.</strong> <span class="urdu">${f.ur}.</span></li>`).join('')}</ul>`:'<p>No strong red flags were found in the text provided.</p>'}
+ <h3>Why it does not look like a scam</h3>${r.positives.length?`<ul>${r.positives.map(f=>`<li><strong>${f.en}.</strong> <span class="urdu">${f.ur}.</span></li>`).join('')}</ul>`:'<p>No clear positive signs were found.</p>'}
  <h3>What to do next</h3><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
  <h3>Details found in the message</h3><ul><li>Category: ${r.category}</li><li>Links: ${r.urls.length?r.urls.join(', '):'none'}</li><li>Phone numbers: ${r.phones.length?r.phones.join(', '):'none'}</li><li>Emails: ${r.emails.length?r.emails.join(', '):'none'}</li><li>Amounts: ${r.amounts.length?r.amounts.join(', '):'none'}</li></ul>
  <h3>Verification checklist</h3><ul>${r.checklist.map(s=>`<li>${s}</li>`).join('')}</ul>
@@ -32,7 +33,7 @@ document.getElementById('shot').addEventListener('change',async e=>{
  }catch{status.textContent='Screenshot could not be read here. Please paste the message text instead.';}
 });
 
-function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n${r.verdict.ur}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message:\n${x.text}`;}
+function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n${r.verdict.ur}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nWhy it does not look like a scam:\n${r.positives.map(f=>'- '+f.en).join('\n')||'- No clear positive signs'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message:\n${x.text}`;}
 async function copyReport(){await navigator.clipboard.writeText(reportText());alert('Report copied.');}
 function downloadReport(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));a.download='scamcheck-report.txt';a.click();}
 function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(reportText()),'_blank');}

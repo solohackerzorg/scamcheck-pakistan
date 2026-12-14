@@ -53,7 +53,18 @@ function analyzeMessage(text,audience='general'){
  const emails=clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];
  const amounts=clean.match(/(?:rs\.?|pkr|rupees?)\s?[\d,]+/gi)||[];
  const category=flags.some(f=>f.id==='job')?'job':flags.some(f=>['crypto','investment'].includes(f.id))?'investment':flags.some(f=>['authority','identity','otp'].includes(f.id))?'account':flags.some(f=>f.id==='prize')?'prize':'general';
+
+ const positives=[];
+ const has=id=>flags.some(f=>f.id===id);
+ if(!has('upfront')&&!has('personal-account'))positives.push({en:'No money, fee or deposit is demanded',ur:'Paisay, fee ya deposit nahi manga gaya'});
+ if(!has('otp')&&!has('identity'))positives.push({en:'No OTP, CNIC, bank or card details are requested',ur:'OTP, CNIC, bank ya card details nahi mangi gayeen'});
+ if(!has('urgency')&&!has('secrecy'))positives.push({en:'No urgency, threat or secrecy pressure',ur:'Jaldi, dhamki ya baat chhupane ka pressure nahi hai'});
+ if(!urls.length)positives.push({en:'No link is included, so there is no fake website to click',ur:'Koi link shamil nahi, is liye fake website par click ka khatra nahi'});
+ else if(urls.every(u=>{const host=u.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];return TRUSTED.some(t=>host===t||host.endsWith('.'+t));}))positives.push({en:'The link uses an official trusted domain',ur:'Link official trusted domain istemal karta hai'});
+ if(!has('remote-access')&&!has('apk')&&!has('qr'))positives.push({en:'No remote access software, APK file or QR payment request',ur:'Remote access software, APK file ya QR payment ki request nahi hai'});
+ if(/interview|test|assessment|office|portal|notice board|official website/i.test(clean))positives.push({en:'It mentions a normal process such as an interview, test, office, portal or official website',ur:'Is mein interview, test, office, portal ya official website jaisa normal process zikr hai'});
+ if(emails.length&&!has('free-email'))positives.push({en:'Contact email uses an organisation domain, not a free email service',ur:'Contact email organisation ke domain par hai, free email service par nahi'});
  const checklist=['Search the company or organisation name with the word scam or fraud.','Open the official website yourself instead of using the link in the message.','Call the official helpline and ask whether this offer or notice is real.','Ask for a written offer on an official email domain before paying anything.'];
- return {score,level,verdict,flags,urls,steps,phones,emails,amounts,category,checklist};
+ return {score,level,verdict,flags,urls,steps,phones,emails,amounts,category,checklist,positives};
 }
 if(typeof module!=='undefined')module.exports={analyzeMessage,extractUrls,RULES};

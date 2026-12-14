@@ -25,6 +25,7 @@ A score alone is not enough. People need to know what looks wrong and what to do
 - Selection without interview, unrealistic salary claims and recruiters using free email addresses
 - Payments to personal accounts, advance cheques and original document demands
 - Scholarship and admission guarantees, utility disconnection threats, SIM and biometric verification requests
+- Positive signs explaining why a message does not look like a scam, such as no fee, no OTP request, no urgency, no suspicious link and a normal interview or portal process
 - A practical verification checklist for companies, jobs and official notices
 
 ## Run it

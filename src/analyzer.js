@@ -8,7 +8,7 @@ const RULES=[
  {id:'job',weight:16,en:'Job or internship offer with weak proof',ur:'Job ya internship ki offer hai lekin saboot kamzor hai',patterns:[/work from home/i,/online job/i,/internship/i,/hiring/i,/salary.*per day/i,/ghar baithe/i]},
  {id:'authority',weight:16,en:'Uses a bank, government or company name',ur:'Bank, government ya company ka naam istemal hua hai',patterns:[/\bfbr\b/i,/state bank/i,/easypaisa/i,/jazzcash/i,/nadra/i,/courier/i,/parcel/i,/customs/i]},
  {id:'whatsapp',weight:10,en:'Pushes contact to WhatsApp or a personal number',ur:'WhatsApp ya personal number par rabta karne ko kaha gaya hai',patterns:[/whatsapp/i,/contact on \d/i,/message (me|us) on/i]},
- {id:'secrecy',weight:12,en:'Asks to keep it secret or avoid verification',ur:'Baat chhupane ya verification se bachne ko kaha gaya hai',patterns:[/do not tell/i,/keep (it )?secret/i,/kisi ko na bata/i,/don'?t call/i]}
+ {id:'secrecy',weight:12,en:'Asks to keep it secret or avoid verification',ur:'Baat chhupane ya verification se bachne ko kaha gaya hai',patterns:[/do not tell/i,/keep (it )?secret/i,/kisi ko na bata/i,/don'?t call/i]},
  {id:'remote-access',weight:30,en:'Asks to install remote access or screen sharing software',ur:'Remote access ya screen sharing software install karne ko kaha gaya hai',patterns:[/anydesk/i,/teamviewer/i,/screen ?share/i,/remote access/i]},
  {id:'apk',weight:26,en:'Asks to download an APK or unknown app file',ur:'APK ya ghair maloom app file download karne ko kaha gaya hai',patterns:[/\.apk\b/i,/download (the|this) app/i]},
  {id:'crypto',weight:20,en:'Mentions crypto, trading or wallet recovery',ur:'Crypto, trading ya wallet recovery ka zikr hai',patterns:[/crypto/i,/bitcoin/i,/usdt/i,/trading signals?/i,/wallet recovery/i,/seed phrase/i]},

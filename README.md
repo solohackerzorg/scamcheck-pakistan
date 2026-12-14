@@ -18,6 +18,11 @@ A score alone is not enough. People need to know what looks wrong and what to do
 - Urgency, threats and secrecy
 - Prize and guaranteed-profit claims
 - Job offers that push contact to WhatsApp or a personal number
+- Remote access software, APK downloads and QR code payment tricks
+- Crypto, instant loan and guaranteed visa offers
+- Phone numbers, emails, links and money amounts found in the message
+- Copyable and downloadable reports, WhatsApp warning sharing and local check history
+- A practical verification checklist for companies, jobs and official notices
 
 ## Run it
 

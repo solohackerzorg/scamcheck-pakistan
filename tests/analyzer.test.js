@@ -7,4 +7,10 @@ r=analyzeMessage('FBR notice: verify now at fbr-verify.xyz and share your CNIC.'
 assert.ok(r.flags.some(f=>f.id==='lookalike'||f.id==='odd-domain'));
 r=analyzeMessage('Remote internship available. Registration fee Rs 1500. Contact on WhatsApp immediately.','student');
 assert.strictEqual(r.level,'likely-scam');
+r=analyzeMessage('Install AnyDesk and scan this QR code to receive your refund. Download verify.apk now.');
+assert.strictEqual(r.level,'likely-scam'); assert.ok(r.flags.some(f=>f.id==='remote-access'));
+r=analyzeMessage('Guaranteed crypto profit. Send USDT and share your seed phrase for wallet recovery.');
+assert.ok(r.flags.some(f=>f.id==='crypto'));
+r=analyzeMessage('Contact 03001234567 or hr@example.com. Pay Rs 2,500 fee.');
+assert.ok(r.phones.length===1&&r.emails.length===1&&r.amounts.length===1);
 console.log('All analyzer tests passed');

@@ -1,1 +1,1 @@
-{"name":"scamcheck-pakistan","version":"0.1.0","description":"Check suspicious messages, job posts and internship offers in Pakistan.","scripts":{"test":"node tests/analyzer.test.js","start":"python3 -m http.server 8000"},"license":"MIT"}
+{"name":"scamcheck-pakistan","version":"0.2.0","description":"Check suspicious messages, job posts and internship offers in Pakistan.","scripts":{"test":"node tests/analyzer.test.js","start":"python3 -m http.server 8000"},"license":"MIT"}

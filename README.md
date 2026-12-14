@@ -4,6 +4,12 @@ ScamCheck Pakistan helps students, freelancers and families check suspicious mes
 
 Paste a WhatsApp message, SMS, job post, internship offer or screenshot text. The tool looks for common scam patterns and explains the result in plain English and Roman Urdu.
 
+## About this project
+
+This was one of the first projects developed back in 2023. It started as a basic idea: many scams can be identified from simple patterns in a message, such as asking for money, creating urgency, sending a suspicious link or requesting private details.
+
+The project is now open source so other people can use it, study it and improve it. The basic checks from the original idea are still at the centre of the tool. New rules and functions can be added as scam methods change.
+
 ## Why this exists
 
 Fake internships, paid job offers, courier messages, bank alerts, prize claims and investment traps are common in Pakistan. Many of them use the same methods: pressure, fear, a small fee, a suspicious link, or a request for OTP, CNIC or bank details.
@@ -58,6 +64,8 @@ This is guidance, not a final legal or banking decision. Always confirm through 
 - WhatsApp bot
 - API for schools, universities and employers
 
-## Author
+## Open source
 
-Muhammad Naseer, Founder and Chairperson of ASTRIV, Islamabad, Pakistan.
+Contributions are welcome. New scam patterns, better Urdu explanations, tests and interface improvements can all help make the tool more useful.
+
+Released under the MIT License.

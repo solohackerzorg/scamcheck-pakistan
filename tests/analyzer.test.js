@@ -19,4 +19,12 @@ r=analyzeMessage('Your electricity connection will disconnect tonight. Bank offi
 assert.ok(r.flags.some(f=>f.id==='utility'));
 r=analyzeMessage('Your interview is scheduled at our office. Details are on the official website and student portal.');
 assert.strictEqual(r.level,'low-risk'); assert.ok(r.positives.length>=4);
+r=analyzeMessage('Official notice at https://www.fbr.gov.pk.');
+assert.ok(!r.flags.some(f=>f.id==='lookalike')); assert.ok(r.positives.some(p=>/official trusted domain/.test(p.en)));
+r=analyzeMessage('Verify at bit.ly/abc123');
+assert.deepStrictEqual(r.urls,['bit.ly/abc123']); assert.ok(r.flags.some(f=>f.id==='short-link'));
+r=analyzeMessage('Verify at https://bit.ly/abc https://bit.ly/abc https://bit.ly/abc');
+assert.strictEqual(r.flags.filter(f=>f.id==='short-link').length,1); assert.strictEqual(r.score,18);
+r=analyzeMessage('Login at https://fbr.gov.pk@evil.example/login');
+assert.ok(r.flags.some(f=>f.id==='lookalike')); assert.strictEqual(r.emails.length,0);
 console.log('All analyzer tests passed');

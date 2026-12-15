@@ -28,16 +28,19 @@ const RULES=[
 ];
 const SHORTENERS=['bit.ly','tinyurl.com','t.co','cutt.ly','rb.gy','is.gd','shorturl.at'];
 const TRUSTED=['gov.pk','fbr.gov.pk','sbp.org.pk','nadra.gov.pk','easypaisa.com.pk','jazzcash.com.pk'];
-function extractUrls(text){return text.match(/https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.(com|pk|net|org|info|xyz|top|site|online)(\/[^\s]*)?/gi)||[]}
+function extractUrls(text){return (text.match(/https?:\/\/[^\s]+|www\.[^\s]+|(?<![A-Za-z0-9@._%+-])(?:[a-z0-9-]+\.)+(com|pk|net|org|info|xyz|top|site|online|ly|co|gd|gy|at)(\/[^\s]*)?/gi)||[]).map(u=>u.replace(/[.,;:!?)\]}>'"]+$/,''));}
+function hostOf(raw){const authority=String(raw).toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[/?#]/)[0];return authority.split('@').pop().split(':')[0].replace(/\.+$/,'');}
 function analyzeMessage(text,audience='general'){
  const clean=String(text||'').trim(); const flags=[]; let score=0;
  for(const rule of RULES){ if(rule.patterns.some(p=>p.test(clean))){score+=rule.weight;flags.push({id:rule.id,weight:rule.weight,en:rule.en,ur:rule.ur});}}
- const urls=extractUrls(clean);
+ const urls=extractUrls(clean); const urlFlagsSeen=new Set();
+ const addUrlFlag=(id,weight,en,ur)=>{if(urlFlagsSeen.has(id))return;urlFlagsSeen.add(id);score+=weight;flags.push({id,weight,en,ur});};
  for(const raw of urls){
-  const u=raw.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,''); const host=u.split('/')[0];
-  if(SHORTENERS.includes(host)){score+=18;flags.push({id:'short-link',weight:18,en:'Uses a shortened link that hides the real website',ur:'Short link istemal hua hai jo asal website chhupata hai'});}
-  else if(/\.(xyz|top|site|online|click|live)$/.test(host)){score+=14;flags.push({id:'odd-domain',weight:14,en:'Link uses an unusual domain ending',ur:'Link ka domain aam official websites jaisa nahi hai'});}
-  else if(/(easypaisa|jazzcash|fbr|nadra|bank)/.test(host)&&!TRUSTED.some(t=>host===t||host.endsWith('.'+t))){score+=24;flags.push({id:'lookalike',weight:24,en:'Link looks like an official name but is not the official domain',ur:'Link official naam jaisa lagta hai lekin official domain nahi hai'});}
+  const host=hostOf(raw); const authority=raw.toLowerCase().replace(/^https?:\/\//,'').split(/[/?#]/)[0];
+  if(authority.includes('@')&&/(easypaisa|jazzcash|fbr|nadra|bank|gov\.pk)/.test(authority.split('@').slice(0,-1).join('@'))&&!TRUSTED.some(t=>host===t||host.endsWith('.'+t))){addUrlFlag('lookalike',24,'Link looks like an official name but is not the official domain','Link official naam jaisa lagta hai lekin official domain nahi hai');continue;}
+  if(SHORTENERS.includes(host)){addUrlFlag('short-link',18,'Uses a shortened link that hides the real website','Short link istemal hua hai jo asal website chhupata hai');}
+  else if(/\.(xyz|top|site|online|click|live)$/.test(host)){addUrlFlag('odd-domain',14,'Link uses an unusual domain ending','Link ka domain aam official websites jaisa nahi hai');}
+  else if(/(easypaisa|jazzcash|fbr|nadra|bank)/.test(host)&&!TRUSTED.some(t=>host===t||host.endsWith('.'+t))){addUrlFlag('lookalike',24,'Link looks like an official name but is not the official domain','Link official naam jaisa lagta hai lekin official domain nahi hai');}
  }
  if(audience==='student'&&flags.some(f=>f.id==='job'))score+=6;
  if(audience==='freelancer'&&flags.some(f=>f.id==='upfront'))score+=6;
@@ -50,7 +53,8 @@ function analyzeMessage(text,audience='general'){
   ?['Check the sender and official website yourself.','Do not share OTP, CNIC or bank details.']
   :['Do not click the link and do not send money.','Contact the organisation through its official website or helpline.','Block and report the number or account.','If money was sent, contact your bank or wallet provider immediately.'];
  const phones=clean.match(/(?:\+92|0)3\d{2}[- ]?\d{7}/g)||[];
- const emails=clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];
+ const textWithoutUrls=urls.reduce((value,url)=>value.split(url).join(' '),clean);
+ const emails=textWithoutUrls.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];
  const amounts=clean.match(/(?:rs\.?|pkr|rupees?)\s?[\d,]+/gi)||[];
  const category=flags.some(f=>f.id==='job')?'job':flags.some(f=>['crypto','investment'].includes(f.id))?'investment':flags.some(f=>['authority','identity','otp'].includes(f.id))?'account':flags.some(f=>f.id==='prize')?'prize':'general';
 
@@ -60,11 +64,11 @@ function analyzeMessage(text,audience='general'){
  if(!has('otp')&&!has('identity'))positives.push({en:'No OTP, CNIC, bank or card details are requested',ur:'OTP, CNIC, bank ya card details nahi mangi gayeen'});
  if(!has('urgency')&&!has('secrecy'))positives.push({en:'No urgency, threat or secrecy pressure',ur:'Jaldi, dhamki ya baat chhupane ka pressure nahi hai'});
  if(!urls.length)positives.push({en:'No link is included, so there is no fake website to click',ur:'Koi link shamil nahi, is liye fake website par click ka khatra nahi'});
- else if(urls.every(u=>{const host=u.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];return TRUSTED.some(t=>host===t||host.endsWith('.'+t));}))positives.push({en:'The link uses an official trusted domain',ur:'Link official trusted domain istemal karta hai'});
+ else if(urls.every(u=>{const host=hostOf(u);return TRUSTED.some(t=>host===t||host.endsWith('.'+t));}))positives.push({en:'The link uses an official trusted domain',ur:'Link official trusted domain istemal karta hai'});
  if(!has('remote-access')&&!has('apk')&&!has('qr'))positives.push({en:'No remote access software, APK file or QR payment request',ur:'Remote access software, APK file ya QR payment ki request nahi hai'});
  if(/interview|test|assessment|office|portal|notice board|official website/i.test(clean))positives.push({en:'It mentions a normal process such as an interview, test, office, portal or official website',ur:'Is mein interview, test, office, portal ya official website jaisa normal process zikr hai'});
  if(emails.length&&!has('free-email'))positives.push({en:'Contact email uses an organisation domain, not a free email service',ur:'Contact email organisation ke domain par hai, free email service par nahi'});
  const checklist=['Search the company or organisation name with the word scam or fraud.','Open the official website yourself instead of using the link in the message.','Call the official helpline and ask whether this offer or notice is real.','Ask for a written offer on an official email domain before paying anything.'];
  return {score,level,verdict,flags,urls,steps,phones,emails,amounts,category,checklist,positives};
 }
-if(typeof module!=='undefined')module.exports={analyzeMessage,extractUrls,RULES};
+if(typeof module!=='undefined')module.exports={analyzeMessage,extractUrls,hostOf,RULES};

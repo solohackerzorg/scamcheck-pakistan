@@ -28,3 +28,17 @@ assert.strictEqual(r.flags.filter(f=>f.id==='short-link').length,1); assert.stri
 r=analyzeMessage('Login at https://fbr.gov.pk@evil.example/login');
 assert.ok(r.flags.some(f=>f.id==='lookalike')); assert.strictEqual(r.emails.length,0);
 console.log('All analyzer tests passed');
+// Cycle 2 regressions: English-only output, negation, link tricks, phone formats.
+r=analyzeMessage('We will never ask for your OTP. There is no registration fee for this role. Interview at our office.');
+assert.strictEqual(r.level,'low-risk'); assert.ok(!r.flags.some(f=>f.id==='otp'||f.id==='upfront'));
+r=analyzeMessage('Login at http://185.220.10.5/verify now');
+assert.ok(r.flags.some(f=>f.id==='ip-link'));
+r=analyzeMessage('Login at https://user:pass@secure-login.example.com');
+assert.ok(r.flags.some(f=>f.id==='link-credentials'));
+r=analyzeMessage('Verify at m.bit.ly/abc');
+assert.ok(r.flags.some(f=>f.id==='short-link'));
+r=analyzeMessage('Call +92 300 1234567 for details');
+assert.strictEqual(r.phones.length,1);
+r=analyzeMessage('Congratulations you won a prize. Pay Rs 2000 processing fee urgently.');
+assert.ok(r.flags.every(f=>f.ur===undefined)); assert.strictEqual(r.verdict.ur,undefined);
+console.log('Cycle 2 analyzer regression tests passed');

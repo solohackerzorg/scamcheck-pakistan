@@ -2,7 +2,7 @@
 
 ScamCheck Pakistan helps students, freelancers and families check suspicious messages before they pay money, click a link or share private details.
 
-Paste a WhatsApp message, SMS, job post, internship offer or screenshot text. The tool looks for common scam patterns and explains the result in plain English and Roman Urdu.
+Paste a WhatsApp message, SMS, job post, internship offer or screenshot text. The tool looks for common scam patterns and explains the result in plain English.
 
 **Live demo:** https://solohackerzorg.github.io/scamcheck-pakistan/
 
@@ -64,7 +64,7 @@ This is guidance, not a final legal or banking decision. Always confirm through 
 
 ## Roadmap
 
-- Better Urdu script support
+- More scam patterns as methods change
 - A public database of reported scam patterns
 - Company and university verification pages
 - WhatsApp bot
@@ -72,6 +72,6 @@ This is guidance, not a final legal or banking decision. Always confirm through 
 
 ## Open source
 
-Contributions are welcome. New scam patterns, better Urdu explanations, tests and interface improvements can all help make the tool more useful.
+Contributions are welcome. New scam patterns, clearer explanations, tests and interface improvements can all help make the tool more useful.
 
 Released under the MIT License.

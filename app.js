@@ -2,9 +2,10 @@ const examples={
  internship:'Congratulations! You are selected for a remote internship. Salary Rs 80,000 per month. Pay Rs 1,500 registration fee today and contact on WhatsApp immediately to confirm your seat.',
  bank:'URGENT: Your Easypaisa account will be blocked within 2 hours. Verify now at easypaisa-verify.xyz and share your OTP and CNIC.',
  courier:'Your parcel is held at customs. Pay Rs 850 clearance fee through this link bit.ly/parcel-pay and send screenshot on WhatsApp.',
- safe:'Assalamualaikum, your class timetable for Monday has been uploaded to the student portal. Please check it before 8 AM.'
+ safe:'Hello, your class timetable for Monday has been uploaded to the student portal. Please check it before 8 AM.'
 };
 const msg=document.getElementById('message'), result=document.getElementById('result');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{msg.value=examples[b.dataset.example];check();});
 document.getElementById('check').onclick=check;
 document.getElementById('clear').onclick=()=>{msg.value='';result.hidden=true;};
@@ -15,11 +16,11 @@ function check(){
  window.lastReport={text:msg.value,result:r};
  saveHistory(r);
  result.innerHTML=`<div class="score">${r.score}/100</div><div class="meter" style="color:${r.level==='likely-scam'?'#a52a21':r.level==='suspicious'?'#9a6200':'#176b4d'}"><div style="width:${r.score}%"></div></div>
- <h2>${r.verdict.en}</h2><p class="urdu">${r.verdict.ur}</p>
- <h3>Red flags found</h3>${r.flags.length?`<ul>${r.flags.map(f=>`<li><strong>${f.en}.</strong> <span class="urdu">${f.ur}.</span></li>`).join('')}</ul>`:'<p>No strong red flags were found in the text provided.</p>'}
- <h3>Why it does not look like a scam</h3>${r.positives.length?`<ul>${r.positives.map(f=>`<li><strong>${f.en}.</strong> <span class="urdu">${f.ur}.</span></li>`).join('')}</ul>`:'<p>No clear positive signs were found.</p>'}
+ <h2>${esc(r.verdict.en)}</h2>
+ <h3>Red flags found</h3>${r.flags.length?`<ul>${r.flags.map(f=>`<li><strong>${esc(f.en)}.</strong></li>`).join('')}</ul>`:'<p>No strong red flags were found in the text provided.</p>'}
+ <h3>Why it does not look like a scam</h3>${r.positives.length?`<ul>${r.positives.map(f=>`<li><strong>${esc(f.en)}.</strong></li>`).join('')}</ul>`:'<p>No clear positive signs were found.</p>'}
  <h3>What to do next</h3><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
- <h3>Details found in the message</h3><ul><li>Category: ${r.category}</li><li>Links: ${r.urls.length?r.urls.join(', '):'none'}</li><li>Phone numbers: ${r.phones.length?r.phones.join(', '):'none'}</li><li>Emails: ${r.emails.length?r.emails.join(', '):'none'}</li><li>Amounts: ${r.amounts.length?r.amounts.join(', '):'none'}</li></ul>
+ <h3>Details found in the message</h3><ul><li>Category: ${r.category}</li><li>Links: ${r.urls.length?esc(r.urls.join(', ')):'none'}</li><li>Phone numbers: ${r.phones.length?esc(r.phones.join(', ')):'none'}</li><li>Emails: ${r.emails.length?esc(r.emails.join(', ')):'none'}</li><li>Amounts: ${r.amounts.length?esc(r.amounts.join(', ')):'none'}</li></ul>
  <h3>Verification checklist</h3><ul>${r.checklist.map(s=>`<li>${s}</li>`).join('')}</ul>
  <div class="row"><button onclick="copyReport()">Copy report</button><button onclick="downloadReport()">Download report</button><button onclick="shareWhatsApp()">Share warning on WhatsApp</button></div>`;
  result.scrollIntoView({behavior:'smooth',block:'start'});
@@ -33,11 +34,12 @@ document.getElementById('shot').addEventListener('change',async e=>{
  }catch{status.textContent='Screenshot could not be read here. Please paste the message text instead.';}
 });
 
-function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n${r.verdict.ur}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nWhy it does not look like a scam:\n${r.positives.map(f=>'- '+f.en).join('\n')||'- No clear positive signs'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message:\n${x.text}`;}
+function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nWhy it does not look like a scam:\n${r.positives.map(f=>'- '+f.en).join('\n')||'- No clear positive signs'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message:\n${x.text}`;}
 async function copyReport(){await navigator.clipboard.writeText(reportText());alert('Report copied.');}
 function downloadReport(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));a.download='scamcheck-report.txt';a.click();}
 function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(reportText()),'_blank');}
-function saveHistory(r){const key='scamcheck-history';const old=JSON.parse(localStorage.getItem(key)||'[]');old.unshift({score:r.score,level:r.level,category:r.category,at:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(old.slice(0,8)));renderHistory();}
-function renderHistory(){const el=document.getElementById('history');const old=JSON.parse(localStorage.getItem('scamcheck-history')||'[]');el.innerHTML=old.length?'<ul>'+old.map(x=>`<li>${x.at} · ${x.category} · ${x.score}/100 · ${x.level}</li>`).join('')+'</ul>':'<p>No checks yet.</p>';}
+function readHistory(){try{const v=JSON.parse(localStorage.getItem('scamcheck-history')||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
+function saveHistory(r){const key='scamcheck-history';const old=readHistory();old.unshift({score:r.score,level:r.level,category:r.category,at:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(old.slice(0,8)));renderHistory();}
+function renderHistory(){const el=document.getElementById('history');const old=readHistory();el.innerHTML=old.length?'<ul>'+old.map(x=>`<li>${esc(x.at)} · ${esc(x.category)} · ${esc(x.score)}/100 · ${esc(x.level)}</li>`).join('')+'</ul>':'<p>No checks yet.</p>';}
 document.getElementById('clearHistory').onclick=()=>{localStorage.removeItem('scamcheck-history');renderHistory();};
 renderHistory();

@@ -1,4 +1,4 @@
-# ScamCheck Pakistan
+# ScamCheck Pakistan: Free Scam Message Checker for Jobs, Internships and WhatsApp Messages
 
 ScamCheck Pakistan helps students, freelancers and families check suspicious messages before they pay money, click a link or share private details.
 
@@ -69,6 +69,29 @@ This is guidance, not a final legal or banking decision. Always confirm through 
 - Company and university verification pages
 - WhatsApp bot
 - API for schools, universities and employers
+
+
+## Frequently asked questions
+
+### How do I check if a job or internship offer in Pakistan is a scam?
+
+Paste the full message, job post or offer into ScamCheck Pakistan. It scores common red flags such as registration fees, OTP or CNIC requests, suspicious links, urgency and selection without an interview, then explains each flag in plain English.
+
+### Is ScamCheck Pakistan free, and is my message sent anywhere?
+
+It is free and open source under the MIT License. Everything runs in your browser: messages and screenshots you check are not sent to a server, and recent checks are stored only on your own device.
+
+### What kinds of scams does it detect?
+
+Fake internships and paid job offers, courier and bank alert messages, prize claims, investment and crypto traps, instant loan and guaranteed visa offers, remote access and APK download tricks, and QR code payment scams.
+
+### Can ScamCheck Pakistan guarantee a message is safe?
+
+No. It gives guidance based on known scam patterns, not a final legal or banking decision. Always confirm through the official website or helpline of the organisation named in the message before paying or sharing private details.
+
+## Author and related projects
+
+ScamCheck Pakistan is built and maintained by [Muhammad Naseer](https://github.com/solohackerzorg), founder of [ASTRIV](https://solohackerzorg.github.io/astriv/), an education and technology ecosystem and agency in Islamabad, Pakistan. Related open source projects include [CertVerify](https://github.com/solohackerzorg/certverify), which issues and verifies certificates with signed tokens and QR codes, and [NetDoctor](https://github.com/solohackerzorg/netdoctor), a domain health checker for DNS, SPF, DMARC, DKIM and TLS.
 
 ## Open source
 

@@ -25,8 +25,8 @@ A score alone is not enough. People need to know what looks wrong and what to do
 ## What it checks
 
 - Money demanded before a job, internship, prize or service
-- Requests for OTP, CNIC, bank or card details
-- Shortened links, unusual domains and lookalike official websites
+- Requests for OTP, CNIC, bank, card, password or PIN details
+- Shortened links, unusual domains, raw IP links and lookalike official websites, including hyphenated and leetspeak spellings
 - Urgency, threats and secrecy
 - Prize and guaranteed-profit claims
 - Job offers that push contact to WhatsApp or a personal number

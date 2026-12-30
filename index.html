@@ -87,18 +87,18 @@
 <label for="message">Message, job post or offer</label>
 <textarea id="message" rows="8" placeholder="Paste the full message here..."></textarea>
 <div class="row"><button id="check" class="primary">Check message</button>
-<label class="upload">Upload screenshot<input id="shot" type="file" accept="image/*" hidden></label>
+<label class="upload">Upload screenshot<input id="shot" class="file-input" type="file" accept="image/*"></label>
 <button id="clear">Clear</button></div>
-<p id="ocrStatus" class="status"></p>
+<p id="ocrStatus" class="status" aria-live="polite"></p>
 <div class="examples"><span>Try an example:</span>
 <button data-example="internship">Paid internship</button><button data-example="bank">Fake bank alert</button><button data-example="courier">Courier scam</button><button data-example="safe">Normal message</button></div>
 </section>
-<section id="result" class="result" hidden></section>
+<section id="result" class="result" aria-live="polite" hidden></section>
 <section class="info"><h2>Recent checks</h2><p>Your last checks are saved only in this browser. Nothing is sent to a server.</p><div id="history"></div><button id="clearHistory">Clear history</button></section>
 <section class="info"><h2>What it checks</h2><div class="grid">
 <article><h3>Money demands</h3><p>Registration fees, processing fees, deposits and payment before a job or prize.</p></article>
-<article><h3>Private details</h3><p>Requests for OTP, CNIC, bank account, card number or verification codes.</p></article>
-<article><h3>Suspicious links</h3><p>Shortened links, unusual domains and websites pretending to be official.</p></article>
+<article><h3>Private details</h3><p>Requests for OTP, CNIC, bank account, card number, password, PIN or verification codes.</p></article>
+<article><h3>Suspicious links</h3><p>Shortened links, unusual domains, raw IP links and websites pretending to be official, including lookalike spellings.</p></article>
 <article><h3>Pressure tactics</h3><p>Urgency, threats, secrecy and promises that sound too good to be true.</p></article>
 <article><h3>Remote access and APK files</h3><p>AnyDesk, screen sharing, unknown app downloads and QR codes used to take money.</p></article>
 <article><h3>Crypto, loans and visas</h3><p>Guaranteed trading profit, instant loans, guaranteed visas and wallet recovery claims.</p></article>

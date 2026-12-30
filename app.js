@@ -10,7 +10,7 @@ document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{msg.value=
 document.getElementById('check').onclick=check;
 document.getElementById('clear').onclick=()=>{msg.value='';result.hidden=true;};
 function check(){
- if(!msg.value.trim()){msg.focus();return;}
+ if(!msg.value.trim()){document.getElementById('ocrStatus').textContent='Paste a message first, then press Check message.';msg.focus();return;}
  const r=analyzeMessage(msg.value,document.getElementById('audience').value);
  result.hidden=false; result.className='result '+r.level;
  window.lastReport={text:msg.value,result:r};
@@ -19,9 +19,9 @@ function check(){
  <h2>${esc(r.verdict.en)}</h2>
  <h3>Red flags found</h3>${r.flags.length?`<ul>${r.flags.map(f=>`<li><strong>${esc(f.en)}.</strong></li>`).join('')}</ul>`:'<p>No strong red flags were found in the text provided.</p>'}
  <h3>Why it does not look like a scam</h3>${r.positives.length?`<ul>${r.positives.map(f=>`<li><strong>${esc(f.en)}.</strong></li>`).join('')}</ul>`:'<p>No clear positive signs were found.</p>'}
- <h3>What to do next</h3><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
- <h3>Details found in the message</h3><ul><li>Category: ${r.category}</li><li>Links: ${r.urls.length?esc(r.urls.join(', ')):'none'}</li><li>Phone numbers: ${r.phones.length?esc(r.phones.join(', ')):'none'}</li><li>Emails: ${r.emails.length?esc(r.emails.join(', ')):'none'}</li><li>Amounts: ${r.amounts.length?esc(r.amounts.join(', ')):'none'}</li></ul>
- <h3>Verification checklist</h3><ul>${r.checklist.map(s=>`<li>${s}</li>`).join('')}</ul>
+ <h3>What to do next</h3><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <h3>Details found in the message</h3><ul><li>Category: ${esc(r.category)}</li><li>Links: ${r.urls.length?esc(r.urls.join(', ')):'none'}</li><li>Phone numbers: ${r.phones.length?esc(r.phones.join(', ')):'none'}</li><li>Emails: ${r.emails.length?esc(r.emails.join(', ')):'none'}</li><li>Amounts: ${r.amounts.length?esc(r.amounts.join(', ')):'none'}</li></ul>
+ <h3>Verification checklist</h3><ul>${r.checklist.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
  <div class="row"><button onclick="copyReport()">Copy report</button><button onclick="downloadReport()">Download report</button><button onclick="shareWhatsApp()">Share warning on WhatsApp</button></div>`;
  result.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -35,11 +35,11 @@ document.getElementById('shot').addEventListener('change',async e=>{
 });
 
 function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nWhy it does not look like a scam:\n${r.positives.map(f=>'- '+f.en).join('\n')||'- No clear positive signs'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message:\n${x.text}`;}
-async function copyReport(){await navigator.clipboard.writeText(reportText());alert('Report copied.');}
-function downloadReport(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));a.download='scamcheck-report.txt';a.click();}
-function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(reportText()),'_blank');}
+async function copyReport(){try{await navigator.clipboard.writeText(reportText());alert('Report copied.');}catch{alert('Copy was blocked by the browser. Use Download report instead.');}}
+function downloadReport(){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));a.href=url;a.download='scamcheck-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(reportText()),'_blank','noopener');}
 function readHistory(){try{const v=JSON.parse(localStorage.getItem('scamcheck-history')||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
-function saveHistory(r){const key='scamcheck-history';const old=readHistory();old.unshift({score:r.score,level:r.level,category:r.category,at:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(old.slice(0,8)));renderHistory();}
+function saveHistory(r){try{const key='scamcheck-history';const old=readHistory();old.unshift({score:r.score,level:r.level,category:r.category,at:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(old.slice(0,8)));}catch{/* history is optional; never block the result */}renderHistory();}
 function renderHistory(){const el=document.getElementById('history');const old=readHistory();el.innerHTML=old.length?'<ul>'+old.map(x=>`<li>${esc(x.at)} · ${esc(x.category)} · ${esc(x.score)}/100 · ${esc(x.level)}</li>`).join('')+'</ul>':'<p>No checks yet.</p>';}
-document.getElementById('clearHistory').onclick=()=>{localStorage.removeItem('scamcheck-history');renderHistory();};
+document.getElementById('clearHistory').onclick=()=>{try{localStorage.removeItem('scamcheck-history');}catch{}renderHistory();};
 renderHistory();

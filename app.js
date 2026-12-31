@@ -34,7 +34,7 @@ document.getElementById('shot').addEventListener('change',async e=>{
  }catch{status.textContent='Screenshot could not be read here. Please paste the message text instead.';}
 });
 
-function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nWhy it does not look like a scam:\n${r.positives.map(f=>'- '+f.en).join('\n')||'- No clear positive signs'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message:\n${x.text}`;}
+function reportText(){const x=window.lastReport;if(!x)return '';const r=x.result;return `ScamCheck Pakistan result: ${r.score}/100\n${r.verdict.en}\n\nRed flags:\n${r.flags.map(f=>'- '+f.en).join('\n')||'- None found'}\n\nWhy it does not look like a scam:\n${r.positives.map(f=>'- '+f.en).join('\n')||'- No clear positive signs'}\n\nNext steps:\n${r.steps.map(s=>'- '+s).join('\n')}\n\nChecked message (private details redacted):\n${redactSensitive(x.text)}`;}
 async function copyReport(){try{await navigator.clipboard.writeText(reportText());alert('Report copied.');}catch{alert('Copy was blocked by the browser. Use Download report instead.');}}
 function downloadReport(){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));a.href=url;a.download='scamcheck-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(reportText()),'_blank','noopener');}

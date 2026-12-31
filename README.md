@@ -33,7 +33,7 @@ A score alone is not enough. People need to know what looks wrong and what to do
 - Remote access software, APK downloads and QR code payment tricks
 - Crypto, instant loan and guaranteed visa offers
 - Phone numbers, emails, links and money amounts found in the message
-- Copyable and downloadable reports, WhatsApp warning sharing and local check history
+- Copyable and downloadable reports with private details redacted (OTP codes, CNIC, phone, card and account numbers), WhatsApp warning sharing and local check history
 - Selection without interview, unrealistic salary claims and recruiters using free email addresses
 - Payments to personal accounts, advance cheques and original document demands
 - Scholarship and admission guarantees, utility disconnection threats, SIM and biometric verification requests

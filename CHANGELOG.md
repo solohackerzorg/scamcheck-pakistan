@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 - 2026-12-31
+
+- Fixed a reassurance bypass: phrases such as "Don't worry just share your OTP" and "No issue share your OTP now" no longer suppress the OTP or fee flag, while real safety advice such as "we will never ask for your OTP" stays unflagged.
+- Bare IP links without a path, such as `185.220.10.5` or `185.220.10.5:8080`, are now extracted and flagged; invalid IP-like numbers are ignored.
+- OTP synonyms are now flagged when a message asks for them, including "6-digit code", "security code", "confirmation code", "login code" and "SMS code".
+- Brand-spacing evasion is now matched, including "Easy Paisa", "Jazz Cash", "StateBank", "F.B.R" and "Whats App".
+- Shared reports are redacted by default: copying, downloading or sharing a warning on WhatsApp no longer re-broadcasts OTP codes, CNIC, phone, card, IBAN, email or long account numbers from the checked message.
+
 ## 0.6.0 - 2026-12-30
 
 - Fixed a negation bypass: a safety sentence such as "We never ask for your OTP" no longer hides a later real OTP or fee request in the same message.

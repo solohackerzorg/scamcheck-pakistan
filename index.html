@@ -33,7 +33,8 @@
     "priceCurrency": "USD"
   },
   "license": "https://github.com/solohackerzorg/scamcheck-pakistan/blob/main/LICENSE",
-  "codeRepository": "https://github.com/solohackerzorg/scamcheck-pakistan"
+  "codeRepository": "https://github.com/solohackerzorg/scamcheck-pakistan",
+  "softwareVersion": "0.8.0"
 }
 </script>
 <script type="application/ld+json">
@@ -80,7 +81,7 @@
 <header><div class="wrap nav"><strong>ScamCheck <span>Pakistan</span></strong><a href="https://github.com/solohackerzorg/scamcheck-pakistan">GitHub</a></div></header>
 <main class="wrap">
 <section class="hero"><p class="eyebrow">FOR STUDENTS, FREELANCERS AND FAMILIES</p><h1>Paste the message.<br>Check it before you trust it.</h1>
-<p>Fake jobs, paid internships, courier messages, bank alerts and investment offers all follow patterns. ScamCheck Pakistan looks for those patterns and explains them in plain English.</p></section>
+<p>Fake jobs, paid internships, courier messages, bank alerts and investment offers all follow patterns. ScamCheck Pakistan looks for those patterns, shows the exact words that matched, and explains them in plain English.</p></section>
 <section class="panel">
 <label for="audience">Who received this message?</label>
 <select id="audience"><option value="general">General user</option><option value="student">Student</option><option value="freelancer">Freelancer</option></select>
@@ -97,13 +98,14 @@
 <section class="info"><h2>Recent checks</h2><p>Your last checks are saved only in this browser. Nothing is sent to a server.</p><div id="history"></div><button id="clearHistory">Clear history</button></section>
 <section class="info"><h2>What it checks</h2><div class="grid">
 <article><h3>Money demands</h3><p>Registration fees, processing fees, deposits and payment before a job or prize.</p></article>
-<article><h3>Private details</h3><p>Requests for OTP, CNIC, bank account, card number, password, PIN or verification codes.</p></article>
+<article><h3>Private details</h3><p>Requests for OTP, CNIC, bank account, card number, password, PIN or verification codes. Legitimate OTP delivery and CNIC renewal notices are not flagged.</p></article>
 <article><h3>Suspicious links</h3><p>Shortened links, unusual domains, raw IP links and websites pretending to be official, including lookalike spellings.</p></article>
+<article><h3>Matched evidence</h3><p>Every red flag shows the exact words from the message that triggered it, so the score can be checked instead of trusted blindly.</p></article>
 <article><h3>Pressure tactics</h3><p>Urgency, threats, secrecy and promises that sound too good to be true.</p></article>
 <article><h3>Remote access and APK files</h3><p>AnyDesk, screen sharing, unknown app downloads and QR codes used to take money.</p></article>
 <article><h3>Crypto, loans and visas</h3><p>Guaranteed trading profit, instant loans, guaranteed visas and wallet recovery claims.</p></article>
 <article><h3>Report and sharing</h3><p>Copy the result, download a text report, or share a warning on WhatsApp. Private details such as OTP codes, CNIC, phone and card numbers are redacted from shared reports.</p></article>
 <article><h3>Verification checklist</h3><p>Simple steps to confirm a company, job or notice through official channels.</p></article>
-</div><p class="note">This tool gives guidance, not a final legal or banking decision. Always confirm through the official website or helpline of the organisation named in the message.</p></section>
+</div><p class="note">ScamCheck Pakistan version 0.8.0. This tool gives guidance, not a final legal or banking decision. Always confirm through the official website or helpline of the organisation named in the message.</p></section>
 <section class="info"><h2>Scam checking questions</h2><article><h3>How do I check if a job or internship offer in Pakistan is a scam?</h3><p>Paste the full message, job post or offer into ScamCheck Pakistan. It scores common red flags such as registration fees, OTP or CNIC requests, suspicious links, urgency and selection without an interview, then explains each flag in plain English.</p></article><article><h3>Is ScamCheck Pakistan free, and is my message sent anywhere?</h3><p>It is free and open source under the MIT License. Everything runs in your browser: messages and screenshots you check are not sent to a server, and recent checks are stored only on your own device.</p></article><article><h3>What kinds of scams does it detect?</h3><p>Fake internships and paid job offers, courier and bank alert messages, prize claims, investment and crypto traps, instant loan and guaranteed visa offers, remote access and APK download tricks, and QR code payment scams.</p></article><article><h3>Can ScamCheck Pakistan guarantee a message is safe?</h3><p>No. It gives guidance based on known scam patterns, not a final legal or banking decision. Always confirm through the official website or helpline of the organisation named in the message before paying or sharing private details.</p></article></section></main><footer><div class="wrap">ScamCheck Pakistan · First developed in 2023 by <a href="https://github.com/solohackerzorg">Muhammad Naseer</a> · <a href="https://github.com/solohackerzorg/scamcheck-pakistan">Open source on GitHub</a> for everyone to use and improve</div></footer>
 <script src="src/analyzer.js"></script><script src="app.js"></script></body></html>

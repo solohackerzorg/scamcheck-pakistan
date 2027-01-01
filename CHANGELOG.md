@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 - 2027-01-02
+
+- Every red flag now shows the matched evidence, for example `Matched: "registration fee"`, so the exact words behind the score are visible. Evidence is redacted in copied, downloaded and shared reports.
+- Fixed a freeze on long pastes: email, amount and percentage patterns are bounded, so a 200KB chat export or OCR dump checks in well under a second instead of hanging the tab.
+- Legitimate OTP delivery messages ("Your OTP is 482913. Never share it") and CNIC renewal notices are no longer flagged; OTP and identity details are flagged only when a message actually asks for them.
+- Fixed negation bypasses such as "Do not hesitate to share your OTP", "No time to waste pay the registration fee" and "Never mind the process just send your CNIC copy", while real safety advice stays unflagged.
+- Bare domains ending in `.tech`, `.me`, `.biz` and similar are now extracted, including `forms.gle`, `t.me` and `wa.me` links, so the result no longer falsely says no link is included.
+- Lookalike detection now covers HBL, UBL, MCB, Meezan, SadaPay, NayaPay, Daraz, WhatsApp, BISP, Ehsaas, PTA and SBP names, trusted domains used as a subdomain of another site, IPv6 links and non-English lookalike letters, without flagging official bank sites or unrelated sites such as worldbank.org.
+- Shared-report redaction now also covers spaced IBANs, Amex-format cards, password values, credentials inside links, `0092` and grouped phone formats, and spaced PINs.
+- Positive signs no longer contradict the flags: selection without interview does not get the normal-process positive, and a lookalike email domain does not get the organisation-email positive.
+- Phone numbers are no longer extracted from inside longer digit strings, and zero-width or leetspeak evasion such as `0TP` is matched.
+
 ## 0.7.0 - 2026-12-31
 
 - Fixed a reassurance bypass: phrases such as "Don't worry just share your OTP" and "No issue share your OTP now" no longer suppress the OTP or fee flag, while real safety advice such as "we will never ask for your OTP" stays unflagged.

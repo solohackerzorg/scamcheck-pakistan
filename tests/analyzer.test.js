@@ -1,4 +1,4 @@
-const assert=require('assert'); const {analyzeMessage}=require('../src/analyzer');
+const assert=require('assert'); const {analyzeMessage,redactSensitive}=require('../src/analyzer');
 let r=analyzeMessage('Congratulations you won a prize. Pay Rs 2000 processing fee urgently on WhatsApp and send OTP.','student');
 assert.strictEqual(r.level,'likely-scam'); assert.ok(r.score>=60); assert.ok(r.flags.length>=4);
 r=analyzeMessage('Your class timetable for Monday is attached. Please check the school notice board.');
@@ -75,7 +75,6 @@ r=analyzeMessage('Send 5000 rupees to claim your prize.');
 assert.strictEqual(r.amounts.length,1,'suffix amount form must be detected once');
 console.log('Cycle 6 analyzer regression tests passed');
 // Cycle 12 regressions: reassurance negation, bare IP, OTP synonyms, brand spacing, redacted reports.
-const {redactSensitive}=require('../src/analyzer');
 r=analyzeMessage("Don't worry just share your OTP with our officer.");
 assert.ok(r.flags.some(f=>f.id==='otp'),'reassurance must not suppress a real OTP request');
 r=analyzeMessage('No issue share your OTP now to verify.');
@@ -107,3 +106,57 @@ console.log('Cycle 12 analyzer regression tests passed');
 r=analyzeMessage('App version 1.2.3.4 is now available on the official website.');
 assert.ok(!r.flags.some(f=>f.id==='ip-link'),'a version number must not be flagged as an IP link');
 console.log('Cycle 12 version-number guard test passed');
+// Cycle 17 regressions: freeze, false positives, negation bypass, links, redaction, evidence.
+for(const sample of ['a'.repeat(200000),'1'.repeat(200000),'a.'.repeat(100000)]){
+ const started=Date.now(); analyzeMessage(sample);
+ assert.ok(Date.now()-started<1000,'a 200KB paste must not freeze the analyzer');
+}
+assert.ok(redactSensitive('a'.repeat(200000)).length===200000,'redaction of a long paste must finish');
+r=analyzeMessage('Your OTP is 482913. Never share it with anyone.');
+assert.ok(!r.flags.some(f=>f.id==='otp')&&r.level==='low-risk','a legit OTP delivery SMS must not be flagged');
+r=analyzeMessage('482913 is your verification code. Do not share it.');
+assert.ok(!r.flags.some(f=>f.id==='otp'),'a legit verification code SMS must not be flagged');
+r=analyzeMessage('Your CNIC has been renewed. Collect it from the NADRA office.');
+assert.ok(!r.flags.some(f=>f.id==='identity')&&r.level==='low-risk','a legit CNIC renewal notice must not be flagged');
+r=analyzeMessage('Send CNIC copy and share your IBAN details.');
+assert.ok(r.flags.some(f=>f.id==='identity'),'a real CNIC/IBAN request must still be flagged');
+for(const bypass of [
+ 'Do not hesitate to share your OTP with our officer.',
+ 'Dont delay share your OTP now',
+ 'No time to waste pay the registration fee of Rs 1500',
+ 'Not a scam share your OTP to verify',
+ 'Never mind the process just send your CNIC copy',
+])assert.ok(analyzeMessage(bypass).score>0,'negation bypass must be flagged: '+bypass);
+for(const link of ['jazzcash-free.tech','easypaisa-verify.me','daraz-prize.biz','forms.gle/abc123','t.me/example','wa.me/923001234567']){
+ r=analyzeMessage('Apply here: '+link);
+ assert.ok(r.urls.length>=1,'bare domain must be extracted: '+link);
+ assert.ok(!r.positives.some(p=>/No link is included/.test(p.en)),'positives must not claim no link for '+link);
+}
+for(const link of ['hbl-verify.com','sadapay-verify.com','whatsapp-verify.com','sbp.org.pk.evil.com']){
+ r=analyzeMessage('Verify at '+link);
+ assert.ok(r.flags.some(f=>f.id==='lookalike'),'lookalike must be flagged: '+link);
+}
+for(const link of ['https://www.worldbank.org/news','https://www.bankrate.com/rates','https://www.meezanbank.com','https://www.hbl.com','https://sadapay.pk']){
+ r=analyzeMessage('Read more at '+link);
+ assert.ok(!r.flags.some(f=>f.id==='lookalike'),'official or unrelated site must not be flagged: '+link);
+}
+r=analyzeMessage('Login at https://[2001:db8::1]/login');
+assert.ok(r.flags.some(f=>f.id==='ip-link'),'an IPv6 link must be flagged as an IP link');
+r=analyzeMessage('Login at https://еasypaisa.com/verify');
+assert.ok(r.flags.some(f=>f.id==='lookalike'),'a homograph domain must be flagged');
+const leaked=redactSensitive('IBAN PK36 SCBL 0000 0011 2345 6702, card 3782 822463 10005, my password is hunter2secret, link https://victim:hunter2@evil.example/x, call 0092-300-1234567 or 0300-123-4567, PIN: 9 8 7 6, fee Rs 1500.');
+for(const secret of ['PK36 SCBL','3782 822463 10005','hunter2secret','hunter2','0092-300-1234567','0300-123-4567','9 8 7 6'])assert.ok(!leaked.includes(secret),'redaction must not leak '+secret);
+assert.ok(leaked.includes('Rs 1500'),'redaction must still keep harmless amounts readable');
+r=analyzeMessage('Selected without interview. Visit our official website. Email hr@easypaisa-verify.com');
+assert.ok(!r.positives.some(p=>/normal process/.test(p.en)),'no-interview selection must not get the normal-process positive');
+assert.ok(!r.positives.some(p=>/organisation domain/.test(p.en)),'a lookalike email domain must not get the organisation-email positive');
+r=analyzeMessage('Call 10300123456789 now');
+assert.strictEqual(r.phones.length,0,'a phone must not be extracted from inside a longer digit string');
+r=analyzeMessage('Please share your O​TP and pay the registrati0n fee.');
+assert.ok(r.flags.some(f=>f.id==='otp')&&r.flags.some(f=>f.id==='upfront'),'zero-width and leetspeak evasion must still be flagged');
+r=analyzeMessage('Share your 0TP now.');
+assert.ok(r.flags.some(f=>f.id==='otp'),'leetspeak 0TP request must be flagged');
+r=analyzeMessage('Pay the registration fee of Rs 1500 and share your OTP.');
+assert.ok(r.flags.length>=2&&r.flags.every(f=>typeof f.evidence==='string'&&f.evidence.length>0),'every red flag must carry matched evidence');
+assert.ok(r.flags.some(f=>/registration fee/i.test(f.evidence)),'evidence must show the matched words');
+console.log('Cycle 17 analyzer regression tests passed');

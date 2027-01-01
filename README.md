@@ -2,7 +2,7 @@
 
 ScamCheck Pakistan helps students, freelancers and families check suspicious messages before they pay money, click a link or share private details.
 
-Paste a WhatsApp message, SMS, job post, internship offer or screenshot text. The tool looks for common scam patterns and explains the result in plain English.
+Paste a WhatsApp message, SMS, job post, internship offer or screenshot text. The tool looks for common scam patterns and explains the result in plain English. Every red flag shows the matched words, so you can see exactly what triggered the score.
 
 **Live demo:** https://solohackerzorg.github.io/scamcheck-pakistan/
 
@@ -25,15 +25,16 @@ A score alone is not enough. People need to know what looks wrong and what to do
 ## What it checks
 
 - Money demanded before a job, internship, prize or service
-- Requests for OTP, CNIC, bank, card, password or PIN details
-- Shortened links, unusual domains, raw IP links and lookalike official websites, including hyphenated and leetspeak spellings
+- Requests for OTP, CNIC, bank, card, password or PIN details, while legitimate OTP delivery and CNIC renewal notices are not flagged
+- Shortened links, unusual domains, raw IP and IPv6 links, and lookalike official websites, including hyphenated, leetspeak and non-English-letter spellings
 - Urgency, threats and secrecy
 - Prize and guaranteed-profit claims
 - Job offers that push contact to WhatsApp or a personal number
 - Remote access software, APK downloads and QR code payment tricks
 - Crypto, instant loan and guaranteed visa offers
 - Phone numbers, emails, links and money amounts found in the message
-- Copyable and downloadable reports with private details redacted (OTP codes, CNIC, phone, card and account numbers), WhatsApp warning sharing and local check history
+- Matched evidence under every red flag, showing the exact words that triggered it
+- Copyable and downloadable reports with private details redacted (OTP codes, CNIC, phone, card, IBAN, password and account numbers), WhatsApp warning sharing and local check history
 - Selection without interview, unrealistic salary claims and recruiters using free email addresses
 - Payments to personal accounts, advance cheques and original document demands
 - Scholarship and admission guarantees, utility disconnection threats, SIM and biometric verification requests
@@ -58,7 +59,7 @@ node tests/analyzer.test.js
 
 ## How it works
 
-The first version uses transparent, explainable rules in `src/analyzer.js`. Every point in the risk score comes from a named red flag, so the result can be inspected and improved. Screenshot text is read in the browser with Tesseract.js when the user uploads an image.
+The first version uses transparent, explainable rules in `src/analyzer.js`. Every point in the risk score comes from a named red flag with matched evidence, so the result can be inspected and improved. Screenshot text is read in the browser with Tesseract.js when the user uploads an image.
 
 This is guidance, not a final legal or banking decision. Always confirm through the official website or helpline of the organisation named in a message.
 
